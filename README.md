@@ -560,11 +560,13 @@ Run the full stack with Docker Compose:
 
 ```bash
 # Build and start all services
-docker-compose up --build
+docker compose up --build
 
 # Stop
-docker-compose down
+docker compose down
 ```
+
+The frontend and database use host ports 80 and 3306 by default. If either port is already in use, set `FRONTEND_PORT` or `MYSQL_PORT` before starting Compose.
 
 The Compose stack starts MySQL, the Gunicorn backend, and the Nginx-served frontend. Copy the root `.env.example` to `.env` first and replace the development secrets before exposing the stack publicly.
 
