@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import api from '../../services/api';
+import api, { getApiErrorMessage } from '../../services/api';
 
 interface JobRole {
   id: number;
@@ -56,8 +56,8 @@ export default function DreamJobs() {
       setDreamJobs(saved.data ?? []);
       const updateResponse = await api.get('/jobs/dream-jobs/updates');
       setUpdates(updateResponse.data ?? []);
-    } catch (err: any) {
-      setError(err.response?.data?.error?.message ?? 'Unable to load Dream Jobs.');
+    } catch (err: unknown) {
+      setError(getApiErrorMessage(err, 'Unable to load Dream Jobs.'));
     } finally {
       setLoading(false);
     }
@@ -75,8 +75,8 @@ export default function DreamJobs() {
       setDreamJobs((current) => [...current, response.data]);
       setCompanyId('');
       setRoleId('');
-    } catch (err: any) {
-      setError(err.response?.data?.error?.message ?? 'Unable to save Dream Job.');
+    } catch (err: unknown) {
+      setError(getApiErrorMessage(err, 'Unable to save Dream Job.'));
     } finally {
       setSaving(false);
     }
@@ -87,8 +87,8 @@ export default function DreamJobs() {
       await api.delete(`/jobs/dream-jobs/${id}`);
       setDreamJobs((current) => current.filter((job) => job.id !== id));
       setUpdates((current) => current.filter((update) => update.dream_job_id !== id));
-    } catch (err: any) {
-      setError(err.response?.data?.error?.message ?? 'Unable to remove Dream Job.');
+    } catch (err: unknown) {
+      setError(getApiErrorMessage(err, 'Unable to remove Dream Job.'));
     }
   };
 
@@ -99,8 +99,8 @@ export default function DreamJobs() {
         params: roleIdFilter === 'all' ? {} : { role_id: Number(roleIdFilter) },
       });
       setUpdates(response.data ?? []);
-    } catch (err: any) {
-      setError(err.response?.data?.error?.message ?? 'Unable to refresh hiring updates.');
+    } catch (err: unknown) {
+      setError(getApiErrorMessage(err, 'Unable to refresh hiring updates.'));
     }
   };
 

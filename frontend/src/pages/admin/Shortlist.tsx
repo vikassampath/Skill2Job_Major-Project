@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../services/api';
@@ -120,10 +120,6 @@ export default function Shortlist() {
     loadJobRoles();
   }, []);
 
-  useEffect(() => {
-    fetchSavedShortlists();
-  }, [selectedJobId]);
-
   const fetchShortlist = async () => {
     if (!selectedJobId) {
       setError('Please select a job role.');
@@ -155,7 +151,7 @@ export default function Shortlist() {
     }
   };
 
-  const fetchSavedShortlists = async () => {
+  const fetchSavedShortlists = useCallback(async () => {
     setSavedLoading(true);
     try {
       const res = await api.get('/admin/shortlists', {
@@ -167,7 +163,11 @@ export default function Shortlist() {
     } finally {
       setSavedLoading(false);
     }
-  };
+  }, [selectedJobId]);
+
+  useEffect(() => {
+    void fetchSavedShortlists();
+  }, [fetchSavedShortlists]);
 
   const createCustomRole = async () => {
     setError('');

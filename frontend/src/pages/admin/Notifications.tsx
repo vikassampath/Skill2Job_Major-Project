@@ -39,7 +39,7 @@ export default function Notifications() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [showToast]);
 
   useEffect(() => { fetchNotifications(); }, [fetchNotifications]);
 

@@ -53,7 +53,7 @@ export default function StudentNotifications() {
         } finally {
             setLoading(false);
         }
-    }, []);
+    }, [showToast]);
 
     useEffect(() => { fetchNotifications(); }, [fetchNotifications]);
 

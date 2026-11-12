@@ -29,7 +29,7 @@ class TestingConfig(Config):
     """Testing configuration."""
     TESTING = True
     SQLALCHEMY_DATABASE_URI = 'sqlite://'
-    JWT_SECRET_KEY = 'test-jwt-secret-key'
+    JWT_SECRET_KEY = 'test-jwt-secret-key-for-local-unit-tests-only'
     SECRET_KEY = 'test-secret-key'
 
 
@@ -38,14 +38,12 @@ class ProductionConfig(Config):
     DEBUG = False
     SECRET_KEY = os.environ.get('SECRET_KEY')
     JWT_SECRET_KEY = os.environ.get('JWT_SECRET_KEY')
-
-    @property
-    def SQLALCHEMY_DATABASE_URI(self):
-        url = os.environ.get('DATABASE_URL', '')
-        # Aiven MySQL URLs sometimes use 'mysql://' — ensure pymysql driver
-        if url.startswith('mysql://'):
-            url = url.replace('mysql://', 'mysql+pymysql://', 1)
-        return url
+    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL', '')
+    # Aiven MySQL URLs sometimes use 'mysql://' — ensure pymysql driver.
+    if SQLALCHEMY_DATABASE_URI.startswith('mysql://'):
+        SQLALCHEMY_DATABASE_URI = SQLALCHEMY_DATABASE_URI.replace(
+            'mysql://', 'mysql+pymysql://', 1
+        )
 
 
 config_by_name = {

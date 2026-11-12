@@ -1,5 +1,13 @@
 import axios from 'axios';
 
+export function getApiErrorMessage(error: unknown, fallback: string): string {
+  if (!axios.isAxiosError<{ error?: { message?: string } }>(error)) {
+    return fallback;
+  }
+
+  return error.response?.data?.error?.message ?? fallback;
+}
+
 // Use relative /api so Vite proxy handles it regardless of port (3000 or 3001).
 // In production, VITE_API_BASE_URL overrides this (e.g. https://your-backend.onrender.com/api)
 const api = axios.create({

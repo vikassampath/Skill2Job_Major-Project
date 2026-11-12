@@ -49,18 +49,6 @@ export default function UserManagement() {
   const [passwordError, setPasswordError] = useState('');
   const [passwordSaving, setPasswordSaving] = useState(false);
 
-  // Admin-only check
-  if (currentUser?.role !== 'admin') {
-    return (
-      <div className="page-container">
-        <p className="error-text">
-          Access denied. Only administrators can manage users.
-        </p>
-        <Link to="/admin/dashboard">← Back to Dashboard</Link>
-      </div>
-    );
-  }
-
   const fetchUsers = useCallback(async () => {
     try {
       setLoading(true);
@@ -82,8 +70,20 @@ export default function UserManagement() {
   }, [page, search]);
 
   useEffect(() => {
-    fetchUsers();
-  }, [fetchUsers]);
+    if (currentUser?.role === 'admin') void fetchUsers();
+  }, [currentUser?.role, fetchUsers]);
+
+  // Keep hooks unconditional and avoid fetching admin data for other roles.
+  if (currentUser?.role !== 'admin') {
+    return (
+      <div className="page-container">
+        <p className="error-text">
+          Access denied. Only administrators can manage users.
+        </p>
+        <Link to="/admin/dashboard">&larr; Back to Dashboard</Link>
+      </div>
+    );
+  }
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();

@@ -80,7 +80,7 @@ export default function Interviews() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [showToast]);
 
   useEffect(() => { fetchAll(); }, [fetchAll]);
 

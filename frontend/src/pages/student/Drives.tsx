@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import api from '../../services/api';
+import api, { getApiErrorMessage } from '../../services/api';
 
 interface Drive {
   id: number; company_name: string; job_title: string; title: string; description: string;
@@ -18,17 +18,17 @@ export default function Drives() {
 
   const load = async () => {
     try { const response = await api.get('/placements/drives'); setDrives(response.data.drives ?? []); setBlocks(response.data.missed_drive_blocks ?? 0); }
-    catch (err: any) { setError(err.response?.data?.error?.message ?? 'Unable to load drives.'); }
+    catch (err: unknown) { setError(getApiErrorMessage(err, 'Unable to load drives.')); }
   };
   useEffect(() => { void load(); }, []);
 
   const register = async (id: number) => {
     try { await api.post(`/placements/drives/${id}/register`); await load(); }
-    catch (err: any) { setError(err.response?.data?.error?.message ?? 'Registration failed.'); }
+    catch (err: unknown) { setError(getApiErrorMessage(err, 'Registration failed.')); }
   };
   const attend = async (id: number) => {
     try { await api.post(`/placements/drives/${id}/attend`, { attendance_code: codes[id] ?? '' }); await load(); }
-    catch (err: any) { setError(err.response?.data?.error?.message ?? 'Attendance could not be marked.'); }
+    catch (err: unknown) { setError(getApiErrorMessage(err, 'Attendance could not be marked.')); }
   };
 
   return <div className="page-container-wide">

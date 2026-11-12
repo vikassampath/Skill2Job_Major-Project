@@ -51,18 +51,6 @@ export default function SkillTaxonomy() {
   const [formError, setFormError] = useState('');
   const [saving, setSaving] = useState(false);
 
-  // Admin-only check
-  if (currentUser?.role !== 'admin') {
-    return (
-      <div className="page-container">
-        <p className="error-text">
-          Access denied. Only administrators can manage the skill taxonomy.
-        </p>
-        <Link to="/admin/dashboard">← Back to Dashboard</Link>
-      </div>
-    );
-  }
-
   const fetchData = useCallback(async () => {
     try {
       setLoading(true);
@@ -81,8 +69,20 @@ export default function SkillTaxonomy() {
   }, []);
 
   useEffect(() => {
-    fetchData();
-  }, [fetchData]);
+    if (currentUser?.role === 'admin') void fetchData();
+  }, [currentUser?.role, fetchData]);
+
+  // Keep hooks unconditional and avoid fetching admin data for other roles.
+  if (currentUser?.role !== 'admin') {
+    return (
+      <div className="page-container">
+        <p className="error-text">
+          Access denied. Only administrators can manage the skill taxonomy.
+        </p>
+        <Link to="/admin/dashboard">&larr; Back to Dashboard</Link>
+      </div>
+    );
+  }
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>

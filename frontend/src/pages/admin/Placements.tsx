@@ -63,7 +63,7 @@ export default function Placements() {
         } finally {
             setLoading(false);
         }
-    }, []);
+    }, [showToast]);
 
     useEffect(() => { fetchAll(); }, [fetchAll]);
 

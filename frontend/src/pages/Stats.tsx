@@ -68,7 +68,7 @@ export default function Stats() {
         } finally {
             setLoading(false);
         }
-    }, [yearFilter]);
+    }, [showToast, yearFilter]);
 
     useEffect(() => { fetchStats(); }, [fetchStats]);
 
