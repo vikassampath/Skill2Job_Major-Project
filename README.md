@@ -153,7 +153,7 @@ Skill2Job is a full-stack web application built as a Major Project for placement
 
 | Layer          | Technology                                                   |
 | -------------- | ------------------------------------------------------------ |
-| **Frontend**   | React 18, TypeScript, Vite, React Router v6, Recharts, Axios |
+| **Frontend**   | React 18, TypeScript, Vite, React Router v7, Recharts, Axios |
 | **Backend**    | Python 3.11, Flask 3.1, SQLAlchemy, Flask-Migrate            |
 | **Database**   | MySQL 8.0 (PyMySQL driver)                                   |
 | **ML / NLP**   | SpaCy (`en_core_web_sm`), Scikit-learn, NumPy                |
@@ -234,7 +234,7 @@ Make sure you have the following installed:
 | Tool    | Version | Download                         |
 | ------- | ------- | -------------------------------- |
 | Python  | 3.11+   | https://python.org               |
-| Node.js | 18+     | https://nodejs.org               |
+| Node.js | 22+     | https://nodejs.org               |
 | MySQL   | 8.0+    | https://dev.mysql.com/downloads/ |
 | Git     | Latest  | https://git-scm.com              |
 
@@ -245,8 +245,8 @@ Make sure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/PUNEETH1307/Skill-2-Job.git
-cd Skill-2-Job
+git clone https://github.com/vikassampath/Skill2Job_Major-Project.git
+cd Skill2Job_Major-Project
 ```
 
 ### 2. MySQL Database Setup
