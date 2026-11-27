@@ -235,7 +235,7 @@ Make sure you have the following installed:
 | ------- | ------- | -------------------------------- |
 | Python  | 3.11+   | https://python.org               |
 | Node.js | 22+     | https://nodejs.org               |
-| MySQL   | 8.0+    | https://dev.mysql.com/downloads/ |
+| MySQL   | 8.0+ (optional; SQLite is the local default) | https://dev.mysql.com/downloads/ |
 | Git     | Latest  | https://git-scm.com              |
 
 ---
@@ -249,15 +249,25 @@ git clone https://github.com/vikassampath/Skill2Job_Major-Project.git
 cd Skill2Job_Major-Project
 ```
 
-### 2. MySQL Database Setup
+### 2. Database Setup (Optional MySQL)
 
-Open MySQL and create the database:
+Local development defaults to SQLite, so you can skip this step. To use MySQL, create the database:
 
 ```sql
-CREATE DATABASE skillbridge CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE skill2job CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-> The tables are created automatically when you first run the backend.
+Set `DATABASE_URL` in the shell that will run the backend (replace the credentials as needed):
+
+```powershell
+# Windows PowerShell
+$env:DATABASE_URL = "mysql+pymysql://root:yourpassword@127.0.0.1:3306/skill2job"
+```
+
+```bash
+# macOS / Linux
+export DATABASE_URL="mysql+pymysql://root:yourpassword@127.0.0.1:3306/skill2job"
+```
 
 ### 3. Backend Setup
 
@@ -280,16 +290,7 @@ pip install -r requirements.txt
 python -m spacy download en_core_web_sm
 ```
 
-Create your environment file:
-
-```bash
-# Windows PowerShell
-Copy-Item .env.example .env
-# Git Bash / macOS / Linux
-cp .env.example .env
-```
-
-Edit `backend/.env` with your values:
+Set backend environment variables in the shell before starting the Python process. SQLite works with the defaults; for MySQL, use the `DATABASE_URL` commands above. Optional email settings can be set the same way.
 
 ```env
 FLASK_CONFIG=development
@@ -298,7 +299,7 @@ JWT_SECRET_KEY=your-jwt-secret-here
 JWT_TOKEN_EXPIRY_MINUTES=60
 
 # Your MySQL credentials
-DATABASE_URL=mysql+pymysql://root:yourpassword@127.0.0.1:3306/skillbridge
+DATABASE_URL=mysql+pymysql://root:yourpassword@127.0.0.1:3306/skill2job
 
 SPACY_MODEL=en_core_web_sm
 UPLOAD_FOLDER=uploads
@@ -501,11 +502,11 @@ Login redirects automatically based on role:
 
 | Variable                   | Required | Description                                        |
 | -------------------------- | -------- | -------------------------------------------------- |
-| `FLASK_CONFIG`             | Yes      | `development` / `production`                       |
-| `SECRET_KEY`               | Yes      | Flask secret key                                   |
-| `JWT_SECRET_KEY`           | Yes      | JWT signing key                                    |
+| `FLASK_CONFIG`             | No       | `development` by default; set `production` when deploying |
+| `SECRET_KEY`               | Production only | Flask secret key; set a unique value in production |
+| `JWT_SECRET_KEY`           | Production only | JWT signing key; set a unique value in production |
 | `JWT_TOKEN_EXPIRY_MINUTES` | No       | Token TTL (default: 60)                            |
-| `DATABASE_URL`             | Yes      | MySQL connection string                            |
+| `DATABASE_URL`             | No       | Database URI; defaults to local SQLite, or set a MySQL connection string |
 | `SPACY_MODEL`              | No       | SpaCy model (default: `en_core_web_sm`)            |
 | `UPLOAD_FOLDER`            | No       | Resume upload path (default: `uploads`)            |
 | `FRONTEND_URL`             | No       | For email links (default: `http://localhost:3000`) |
@@ -527,7 +528,7 @@ Login redirects automatically based on role:
 
 ## Database Schema
 
-The reference schema is in [`database/schema.sql`](database/schema.sql). For local development, the application creates its SQLAlchemy tables with `db.create_all()` during setup. Keep `DATABASE_URL` and the database name consistent with the environment you are running; Docker Compose uses `skill2job`, while the example local connection string uses `skillbridge`.
+The reference schema is in [`database/schema.sql`](database/schema.sql). For local development, the default database is SQLite at `backend/instance/skill2job.db`; create its tables with `db.create_all()` during setup. Set `DATABASE_URL` to a MySQL URI to use MySQL instead. Docker Compose uses the `skill2job` database.
 
 Key tables:
 

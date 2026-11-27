@@ -21,7 +21,7 @@ class DevelopmentConfig(Config):
     DEBUG = True
     SQLALCHEMY_DATABASE_URI = os.environ.get(
         'DATABASE_URL',
-        'mysql+pymysql://root:PUNEE13%40work@127.0.0.1:3306/skillbridge'
+        'sqlite:///skill2job.db'
     )
 
 
